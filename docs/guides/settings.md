@@ -22,3 +22,19 @@ fragment. If Answer is [deployed under a subdirectory](deploy-subdirectory.md),
 include that configured path, for example `https://example.org/community`.
 
 Click **Save** to apply your changes.
+
+## Branding
+
+In the admin dashboard, open **Appearance → Branding** to customize the logos
+and icons on your site. All four images are optional.
+
+| Setting | Where it appears |
+| --- | --- |
+| **Logo** | In the site header. If you leave it blank, the header shows the site name. |
+| **Mobile logo** | In the site header on smaller screens. Set **Logo** first. If you leave **Mobile logo** blank, the header uses **Logo** on all screen sizes. |
+| **Square icon** | Used for the Apple touch icon when someone adds the site to their home screen on an Apple device. |
+| **Favicon** | The small icon shown in browser tabs. |
+
+Upload the images you want to use and click **Save**. Open your site on a
+desktop and a mobile device to check the logos, and look at the browser tab to
+check the favicon.
