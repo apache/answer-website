@@ -14,28 +14,27 @@ Which actions a user can take depends on their role and their reputation. See [P
 
 ## Flagging content
 
-Any logged-in user can flag a question, answer, or comment that they think needs attention. When flagging a post, the user picks a reason:
+Flagging requires the **Flag** privilege, which is set by [reputation](/docs/reputation) (see [Permission](/docs/permission)). A user who has it can flag a question, answer, or comment that needs attention. The reasons offered depend on the type of content:
 
-| Reason | Meaning |
-|---|---|
-| Spam | An advertisement or vandalism, not relevant to the topic. |
-| Rude or abusive | Content a reasonable person would find inappropriate for respectful discussion. |
-| A duplicate | (Questions) This question has already been asked and answered. The user links to the original. |
-| Not an answer | Posted as an answer but doesn't try to answer the question. |
-| Needs details or clarity | (Questions) Unclear, or several questions combined into one. |
-| A community-specific reason | Breaks one of your community's own guidelines. |
-| Other | Anything else. The user explains in their own words. |
+| Reason | Questions | Answers | Comments | Meaning |
+|---|---|---|---|---|
+| Spam | Yes | Yes | Yes | An advertisement or vandalism, not useful or relevant to the topic. |
+| Rude or abusive | Yes | Yes | Yes | Content a reasonable person would find inappropriate for respectful discussion. |
+| A duplicate | Yes | No | No | The question has been asked before and already has an answer. The user links to the original. |
+| Not an answer | No | Yes | No | Posted as an answer but doesn't try to answer the question. |
+| No longer needed | No | No | Yes | The comment is outdated, conversational, or not relevant to the post. |
+| Something else | Yes | Yes | Yes | The post needs staff attention for a reason not listed. The user explains in their own words. |
 
 Users can be flagged as well as posts. See [Flags](/docs/flags) for more.
 
 ## Reviewing
 
-Flags, suggested edits, and posts held for approval all go to the **Review** page. When reviewing a flag, the reviewer decides what should happen to the post:
+Flags, suggested edits, and posts held for approval all go to the **Review** page. When reviewing a flag, the reviewer decides what should happen to the post. The options depend on the type of post:
 
-- **Looks OK**: the post is fine; dismiss the flag.
-- **Needs edit, and I did it**: the reviewer has fixed the problem.
-- **Needs close**: close the question.
-- **Needs delete**: remove the post.
+- **Looks OK**: the post is fine; dismiss the flag. Available for questions, answers, and comments.
+- **Needs edit, and I did it**: the reviewer has fixed the problem. Available for questions, answers, and comments.
+- **Needs close**: close the question. Available only when reviewing questions.
+- **Needs delete**: remove the post. Available for questions, answers, and comments.
 
 Edits suggested by users who don't yet have enough reputation to edit freely are also reviewed here, and are approved or rejected before they're published.
 
@@ -45,7 +44,7 @@ See [Review](/docs/review) for more.
 
 Moderators, and users with enough reputation, can act on posts directly from the question page. Each action is recorded in the post's history, so you can always see who did what.
 
-- **Close** a question to stop new answers. People can still edit, vote on, and comment on a closed question, so it can be improved and **reopened** later. When closing, you choose a reason. A question closed as a duplicate links to the original.
+- **Close** a question to stop new answers. People can still edit, vote on, and comment on a closed question, so it can be improved and **reopened** later. When closing, you choose one of these reasons: a duplicate (linking to the original question), a community-specific reason, needs details or clarity, or something else. These are close reasons, not flag reasons, so they don't appear when flagging.
 - **Delete** a question, answer, or comment to hide it from the community. Deleted posts aren't destroyed, and can be **undeleted** if needed.
 - **Unlist** a question to remove it from question lists while leaving it reachable by direct link. This is gentler than deleting.
 
