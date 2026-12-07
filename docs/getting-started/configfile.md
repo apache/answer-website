@@ -102,8 +102,8 @@ The `protocol`, `host`, and `address` settings only affect the links shown in th
 |---|---|---|
 | `service_config.upload_path` | `/data/uploads` | The directory where uploaded files, such as images and avatars, are stored. |
 | `service_config.clean_up_uploads` | `true` | Whether to automatically clean up uploaded files that are no longer used. When `false`, the two settings below have no effect. |
-| `service_config.clean_orphan_uploads_period_hours` | `48` | How often, in hours, to look for uploaded files that are not used by any post. These files are moved to a `deleted` folder inside `upload_path`, not removed straight away. |
-| `service_config.purge_deleted_files_period_days` | `30` | How often, in days, to permanently empty the `deleted` folder inside `upload_path`. This is a schedule, not a retention period: everything in the folder is removed each time it runs, so a file may be removed soon after it was moved there. |
+| `service_config.clean_orphan_uploads_period_hours` | `48` | Sets the hour step of a cron schedule (`0 */N * * *`), not a fixed interval. The job runs at minute 0 of every hour that is a multiple of N, counting from midnight each day. Values of 24 or more therefore run once a day, at midnight. With `6` it runs at 00:00, 06:00, 12:00 and 18:00. Each run looks for uploaded files that are not used by any post and moves them to a `deleted` folder inside `upload_path`, not removing them straight away. |
+| `service_config.purge_deleted_files_period_days` | `30` | Sets the day-of-month step of a cron schedule (`0 0 */N * *`), not a fixed interval. The job runs at midnight on days 1, 1+N, 1+2N and so on within each month, and the count restarts every month. With `30` it runs on the 1st and the 31st (the 31st only in months that have one). Each run permanently empties the `deleted` folder inside `upload_path`. This is a schedule, not a retention period: a file may be removed soon after it was moved there. |
 
 ### ui
 
