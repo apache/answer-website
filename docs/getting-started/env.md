@@ -46,7 +46,15 @@ INSTALL_PORT=9080 AUTO_INSTALL=true \
   ./answer init -C ./answer-data
 ```
 
-After initialization finishes, start Answer with the same port you used in `SITE_URL`. `INSTALL_PORT` only applies during installation.
+On a successful fresh install, `answer init` exits on its own. It may print
+the web installer's URL just before exiting. You can skip the wizard.
+
+If the output includes `[auto-install] try to init by env fail`, read the
+error on that line. You can finish in the web installer, or stop it with
+Ctrl+C, correct the environment variables, and rerun `answer init`.
+
+After a successful installation, start Answer on the port in `SITE_URL`.
+`INSTALL_PORT` only applies during installation.
 
 ```bash
 SITE_ADDR=127.0.0.1:9080 ./answer run -C ./answer-data
