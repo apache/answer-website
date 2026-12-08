@@ -62,7 +62,7 @@ Run the web server in debug mode. Default: `false`. Leave this off in production
 
 | Setting | Default | Description |
 |---|---|---|
-| `server.http.addr` | `0.0.0.0:80` | The address and port Answer listens on. This is not set by `INSTALL_PORT`, which only applies to the installer. On Linux, ports below 1024 require root, so use a higher port (such as `0.0.0.0:9080`) if you run Answer as a regular user. Can be overridden with the `SITE_ADDR` environment variable. |
+| `server.http.addr` | `0.0.0.0:80` | The address and port Answer listens on. Can be overridden with the `SITE_ADDR` environment variable. |
 
 ### data
 
@@ -113,7 +113,7 @@ The `public_url`, `api_url`, and `base_url` settings are used when building the 
 |---|---|---|
 | `ui.public_url` | `'/'` | The path or URL for static resources. Set this to your CDN's URL if you host static files on a CDN. |
 | `ui.api_url` | `'/'` | The base URL the frontend uses for its API requests. Change this only if Answer's API is served from a different address than the site. |
-| `ui.base_url` | `''` | The subdirectory path when Answer is deployed in a subdirectory, for example `/community`. Empty means the root directory. |
+| `ui.base_url` | `''` | The subdirectory path when Answer is deployed in a subdirectory, for example `/community`. Empty means the root directory. It also controls server-side page routes at runtime. |
 | `ui.api_base_url` | `''` | A path prefix added to all of Answer's API routes on the server. Empty means no prefix. |
 
 ## Environment variable overrides
