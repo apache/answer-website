@@ -46,7 +46,7 @@ Moderators, and users with enough reputation, can act on posts directly from the
 
 - **Close** a question to stop new answers. People can still edit, vote on, and comment on a closed question, so it can be improved and **reopened** later. When closing, you choose one of these reasons: a duplicate (linking to the original question), a community-specific reason, needs details or clarity, or something else. These are close reasons, not flag reasons, so they don't appear when flagging.
 - **Delete** a question, answer, or comment to hide it from the community. Deleted posts aren't destroyed, and can be **undeleted** if needed.
-- **Unlist** a question to remove it from question lists while leaving it reachable by direct link. This is gentler than deleting.
+- **Unlist** a question to remove it from question lists while leaving it reachable by direct link. Once a question is unlisted, only its author, moderators, and admins can open it, even with a direct link. This is gentler than deleting.
 
 See [Questions](/docs/questions) for how these actions affect a question's status and visibility.
 
@@ -65,4 +65,4 @@ Answer can pass new content through a **reviewer plugin** before it's published.
 - **Start with lower reputation thresholds** while your community is small, and raise them as it grows. Make sure enough people can review to keep the queue moving.
 - **Prefer editing to deleting.** If a post can be saved, fixing it helps both the author and the community.
 - **Close before you delete.** Closing gives the author a chance to improve their question.
-- **Write down your community's guidelines**, so that people know what the *community-specific reason* flag refers to.
+- **Write down your community's guidelines**, so that people know what the *community-specific reason* for closing a question refers to.
