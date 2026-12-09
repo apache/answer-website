@@ -2,11 +2,62 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://answer.apache.org/blog</id>
     <title>Apache Answer Blog</title>
-    <updated>2026-07-21T00:00:00.000Z</updated>
+    <updated>2026-10-09T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://answer.apache.org/blog"/>
     <subtitle>Apache Answer Blog</subtitle>
     <icon>https://answer.apache.org/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Apache Answer 2.0.3: Safer Access, Smarter AI Search, and a Faster Frontend Toolchain]]></title>
+        <id>https://answer.apache.org/blog/answer-2.0.3-release</id>
+        <link href="https://answer.apache.org/blog/answer-2.0.3-release"/>
+        <updated>2026-10-09T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Apache Answer 2.0.3 makes AI semantic search capability-aware, strengthens content access controls, improves everyday profile and search experiences, and updates the frontend build workflow.]]></summary>
+        <content type="html"><![CDATA[<div class="mb-4"><img decoding="async" loading="lazy" src="https://answer.apache.org/assets/images/2026-10-09-cover@4x-d0a05afeca750816faa8b04d03cb4c70.png" class="rounded img_RAU7" width="1280px" height="720px"></div><p>We're pleased to announce <!-- --><strong>Apache Answer 2.0.3</strong>, a maintenance release that makes AI chat more accurate about the tools it can use and makes the platform safer and smoother in day-to-day operation.<!-- --></p>
+<!-- --><p>This release also moves the frontend build from Create React App to Vite. The migration keeps existing deployment contracts intact while giving contributors a more modern build workflow. Alongside it, 2.0.3 includes broad authorization and visibility hardening across questions, answers, comments, reactions, and MCP access.</p>
+<!-- --><p>You can download the release from the <!-- --><a href="https://answer.apache.org/download" target="_blank" rel="noopener noreferrer">Apache Answer download page</a>, or see the complete technical changelog on the <!-- --><a href="https://github.com/apache/answer/releases/tag/v2.0.3" target="_blank" rel="noopener noreferrer">GitHub release page</a>.<!-- --></p>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-highlights">✨ Highlights<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#-highlights" class="hash-link" aria-label="Direct link to ✨ Highlights" title="Direct link to ✨ Highlights">​</a></h2>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="ai-chat-advertises-only-available-search-capabilities">AI Chat Advertises Only Available Search Capabilities<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#ai-chat-advertises-only-available-search-capabilities" class="hash-link" aria-label="Direct link to AI Chat Advertises Only Available Search Capabilities" title="Direct link to AI Chat Advertises Only Available Search Capabilities">​</a></h3>
+<!-- --><p>Semantic search is now offered to AI chat only when a VectorSearch plugin is enabled. On installations without vector search, Answer no longer encourages the model to call an unavailable tool—avoiding failed tool calls and unnecessary log noise while preserving the rest of the AI chat experience.</p>
+<!-- --><ul>
+<!-- --><li><strong>Make semantic-search availability depend on the enabled VectorSearch plugin</strong> (<!-- --><a href="https://github.com/apache/answer/pull/1597" target="_blank" rel="noopener noreferrer">#1597</a>) by <!-- --><a href="https://github.com/lb1038678031" target="_blank" rel="noopener noreferrer">@lb1038678031</a> and <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">@hgaol</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="frontend-build-migrates-to-vite">Frontend Build Migrates to Vite<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#frontend-build-migrates-to-vite" class="hash-link" aria-label="Direct link to Frontend Build Migrates to Vite" title="Direct link to Frontend Build Migrates to Vite">​</a></h3>
+<!-- --><p>The frontend has moved from Create React App to Vite, giving contributors a more modern and reliable build workflow.</p>
+<!-- --><p>For most self-hosted sites, no action is required. If you serve Vite module assets from a different CDN origin, make sure that origin returns the required CORS headers.</p>
+<!-- --><ul>
+<!-- --><li><strong>Replace Create React App with Vite</strong> (<!-- --><a href="https://github.com/apache/answer/pull/1616" target="_blank" rel="noopener noreferrer">#1616</a>) by <!-- --><a href="https://github.com/xantorres" target="_blank" rel="noopener noreferrer">@xantorres</a></li>
+<!-- --></ul>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-safer-content-access-and-authentication">🔒 Safer Content Access and Authentication<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#-safer-content-access-and-authentication" class="hash-link" aria-label="Direct link to 🔒 Safer Content Access and Authentication" title="Direct link to 🔒 Safer Content Access and Authentication">​</a></h2>
+<!-- --><p>2.0.3 strengthens the checks that protect private, hidden, or otherwise restricted content across Answer and MCP-powered workflows.</p>
+<!-- --><p>Authentication handling has also been tightened: User Center session identity is preserved correctly, stale visit tokens are revoked, sensitive authentication data is no longer logged, and email values are normalized where needed.</p>
+<!-- --><p>Together, these changes make <!-- --><strong>2.0.3 a recommended upgrade</strong> for every Answer 2.0 deployment.<!-- --></p>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-everyday-improvements">🛠 Everyday Improvements<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#-everyday-improvements" class="hash-link" aria-label="Direct link to 🛠 Everyday Improvements" title="Direct link to 🛠 Everyday Improvements">​</a></h2>
+<!-- --><p>This release also includes a few refinements that make Answer more pleasant to use:</p>
+<!-- --><ul>
+<!-- --><li><strong>Gravatar URLs</strong> work correctly for email addresses containing uppercase characters.<!-- --></li>
+<!-- --><li><strong>Profile settings</strong> now allow usernames with uppercase letters, matching registration and server-side validation (<!-- --><a href="https://github.com/apache/answer/pull/1572" target="_blank" rel="noopener noreferrer">#1572</a>).<!-- --></li>
+<!-- --><li><strong>Russian translations</strong> are complete, and German translations have been refreshed.<!-- --></li>
+<!-- --></ul>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-deployment-improvement">📦 Deployment Improvement<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#-deployment-improvement" class="hash-link" aria-label="Direct link to 📦 Deployment Improvement" title="Direct link to 📦 Deployment Improvement">​</a></h2>
+<!-- --><p>For teams deploying Answer with Helm, 2.0.3 can now use an existing PersistentVolumeClaim through <!-- --><code>persistence.existingClaim</code>. This offers more flexibility when your cluster already manages persistent storage.<!-- --></p>
+<!-- --><ul>
+<!-- --><li><strong>Support an existing PVC through <!-- --><code>persistence.existingClaim</code></strong> by <!-- --><a href="https://github.com/stevenkoo" target="_blank" rel="noopener noreferrer">@stevenkoo</a></li>
+<!-- --></ul>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-thanks-to-our-contributors">🙌 Thanks to Our Contributors<!-- --><a href="https://answer.apache.org/blog/answer-2.0.3-release#-thanks-to-our-contributors" class="hash-link" aria-label="Direct link to 🙌 Thanks to Our Contributors" title="Direct link to 🙌 Thanks to Our Contributors">​</a></h2>
+<!-- --><p>Thank you to everyone who contributed code, reviews, translations, and testing for this release:</p>
+<!-- --><p><a href="https://github.com/ahmedqasid" target="_blank" rel="noopener noreferrer">@ahmedqasid</a>, <!-- --><a href="https://github.com/Andy-Sverdlov-LucaNet" target="_blank" rel="noopener noreferrer">@Andy-Sverdlov-LucaNet</a>, <!-- --><a href="https://github.com/AsyncAssassin" target="_blank" rel="noopener noreferrer">@AsyncAssassin</a>, <!-- --><a href="https://github.com/culfin" target="_blank" rel="noopener noreferrer">@culfin</a>, <!-- --><a href="https://github.com/Duansg" target="_blank" rel="noopener noreferrer">@Duansg</a>, <!-- --><a href="https://github.com/ferhatelmas" target="_blank" rel="noopener noreferrer">@ferhatelmas</a>, <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">@hgaol</a>, <!-- --><a href="https://github.com/hhc7" target="_blank" rel="noopener noreferrer">@hhc7</a>, <!-- --><a href="https://github.com/lb1038678031" target="_blank" rel="noopener noreferrer">@lb1038678031</a>, <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">@LinkinStars</a>, <!-- --><a href="https://github.com/m8522s" target="_blank" rel="noopener noreferrer">@m8522s</a>, <!-- --><a href="https://github.com/MaxFreedomPollard" target="_blank" rel="noopener noreferrer">@MaxFreedomPollard</a>, <!-- --><a href="https://github.com/neermilov" target="_blank" rel="noopener noreferrer">@neermilov</a>, <!-- --><a href="https://github.com/ngineer420" target="_blank" rel="noopener noreferrer">@ngineer420</a>, <!-- --><a href="https://github.com/stevenkoo" target="_blank" rel="noopener noreferrer">@stevenkoo</a>, <!-- --><a href="https://github.com/sy-records" target="_blank" rel="noopener noreferrer">@sy-records</a>, and <!-- --><a href="https://github.com/xantorres" target="_blank" rel="noopener noreferrer">@xantorres</a>.<!-- --></p>
+<!-- --><p>We appreciate your help in making Apache Answer more dependable, secure, and pleasant to run.</p>]]></content>
+        <author>
+            <name>Robin</name>
+            <uri>https://github.com/robinv8</uri>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Apache Answer 2.0.2: AI Reasoning, Email Intervals, Safer Login & More]]></title>
         <id>https://answer.apache.org/blog/answer-2.0.2-release</id>
@@ -1098,44 +1149,6 @@ We pay attention to your following tags and questions. Based on that, we curate 
 <!-- --><p>By contributing, students can get real-world experience, solve real problems, and meet other people in tech. Start small and work your way up. Whether you write code, document things, or test stuff, there's a place for everyone. Open source can help you learn new things and add testimonials for your skills on your resume.</p>
 <!-- --><p>These two students didn't just write code; they went the extra mile! They created guides to help others set things up and contributed blog posts about how to configure the <!-- --><a href="https://answer.apache.org/blog/apache-answer-frontend-configuration-guide" target="_blank" rel="noopener noreferrer">frontend</a> and <!-- --><a href="https://answer.apache.org/blog/apache-answer-backend-configuration-guide" target="_blank" rel="noopener noreferrer">backend</a>, as well as <!-- --><a href="https://answer.apache.org/blog/guide-to-add-answer-plugins" target="_blank" rel="noopener noreferrer">add new plugins</a>. Plus, they updated and translated the docs to make them easier to understand for Chinese speakers.<!-- --></p>
 <!-- --><p>We're so grateful for their hard work! We hope more students will join us in making open source a welcoming place. There are lots of ways to get involved, even if you're not a coder. Click <!-- --><a href="https://answer.apache.org/community/contributing" target="_blank" rel="noopener noreferrer">here</a> to check it out and give it a try.<!-- --></p>]]></content>
-        <author>
-            <name>Anne Zhu</name>
-            <uri>https://github.com/PrimmaAnna</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Recap of August | Apache Answer]]></title>
-        <id>https://answer.apache.org/blog/answer-recap-august</id>
-        <link href="https://answer.apache.org/blog/answer-recap-august"/>
-        <updated>2024-09-02T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[August adds new contribution.]]></summary>
-        <content type="html"><![CDATA[<div class="mb-4"><img decoding="async" loading="lazy" src="https://answer.apache.org/assets/images/2024-09-02-cover@4x-55fb694df8497ec3976798931592a336.png" class="rounded img_RAU7" width="1280px" height="720px"></div><p>As the days grow shorter and the nights cooler, here comes the newsletter of August. Time to recap the new release, fresh features, and give big hugs to the contributors.</p>
-<!-- --><p>Let's go!</p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-whats-new">🌟 What’s New<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#-whats-new" class="hash-link" aria-label="Direct link to 🌟 What’s New" title="Direct link to 🌟 What’s New">​</a></h2>
-<!-- --><p>We brought the heart of bringing smoother Q&amp;A experience in every release for more people. In the latest 1.3.6, we introduced two CDN plugins for fast loading speed and pre-filled forms for helping users to stay concentrated on editing the content.
-Learn more about the details and how-to tutorials in the blog as well as optimizations carried in the release.</p>
-<!-- -->
-<!-- -->
-<!-- --><a class="mb-3 d-block" href="https://answer.apache.org/blog/answer-1.3.6-release/"><div class="card"><div class="p-0 d-flex align-items-center w-100 card-body"><div class="p-3" style="flex:1;max-width:calc(100% - 170px)"><h5>Say Hi to Answer 1.3.6: Faster and Easier</h5><div class="text-truncate-3 text-secondary">This update brings features and improvements designed to enhance both user experience and loading speed.</div></div><div style="width:170px;height:170px;background-image:url(/assets/images/2024-08-15-cover@2x-0cb326bdca923dc29f4acfb72ede924c.png);background-size:cover;background-position:50% 50%" class="d-block flex-shrink-0"></div></div></div></a>
-<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="new-tutorial-setup-and-plugin">New Tutorial: Setup and Plugin<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#new-tutorial-setup-and-plugin" class="hash-link" aria-label="Direct link to New Tutorial: Setup and Plugin" title="Direct link to New Tutorial: Setup and Plugin">​</a></h3>
-<!-- --><p>Besides new features, we also received three new blogs from the community, covering configuration and plugin tutorial.</p>
-<!-- --><p>We understand that it can be challenging for developers to set up the environment with <!-- --><a href="https://answer.apache.org/docs/development" target="_blank" rel="noopener noreferrer">Developer Guides</a>. Now, it gets easier, simply following the blogs with step-to-step configuration and installation guide for both frontend and backend.<!-- --></p>
-<!-- --><a class="mb-3 d-block" href="https://answer.apache.org/blog/apache-answer-backend-configuration-guide/"><div class="card"><div class="p-0 d-flex align-items-center w-100 card-body"><div class="p-3" style="flex:1;max-width:calc(100% - 170px)"><h5>Apache Answer Backend Configuration Guide</h5><div class="text-truncate-3 text-secondary">Answer backend configuration step-by-step guide.</div></div><div style="width:170px;height:170px;background-image:url(/assets/images/2024-08-20-cover@2x-75483717fe02b2404f0d7331f0aa3502.png);background-size:cover;background-position:50% 50%" class="d-block flex-shrink-0"></div></div></div></a>
-<!-- --><a class="mb-3 d-block" href="https://answer.apache.org/blog/apache-answer-frontend-configuration-guide"><div class="card"><div class="p-0 d-flex align-items-center w-100 card-body"><div class="p-3" style="flex:1;max-width:calc(100% - 170px)"><h5>Answer Frontend Configuration Step-by-Step Guide</h5><div class="text-truncate-3 text-secondary">Answer frontend configuration step-by-step guide.</div></div><div style="width:170px;height:170px;background-image:url(/assets/images/2024-08-16-cover@2x-25db50773cf89d980391596147379eae.png);background-size:cover;background-position:50% 50%" class="d-block flex-shrink-0"></div></div></div></a>
-<!-- --><p>That’s not it. You can also follow another guide on adding plugins to make Answer powerful for your community.</p>
-<!-- --><a class="mb-3 d-block" href="https://answer.apache.org/blog/guide-to-add-answer-plugins"><div class="card"><div class="p-0 d-flex align-items-center w-100 card-body"><div class="p-3" style="flex:1;max-width:calc(100% - 170px)"><h5>Guide to Adding Plugins to Apache Answer</h5><div class="text-truncate-3 text-secondary">Learn how to easily add Apache Answer plugins and extend its functionality.</div></div><div style="width:170px;height:170px;background-image:url(/assets/images/2024-08-22-cover@2x-2b32cf112693bd19d8b8d64368be3341.png);background-size:cover;background-position:50% 50%" class="d-block flex-shrink-0"></div></div></div></a>
-<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="new-translation">New Translation<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#new-translation" class="hash-link" aria-label="Direct link to New Translation" title="Direct link to New Translation">​</a></h3>
-<!-- --><p>The new tutorial above supports both Chinese and English. Besides, there're updates for localization. Now, you can explore the Chinese version for <!-- --><a href="https://answer.apache.org/zh-CN/docs" target="_blank" rel="noopener noreferrer">Introduction</a> and <!-- --><a href="https://answer.apache.org/zh-CN/docs/installation" target="_blank" rel="noopener noreferrer">Getting Started</a>.<!-- --></p>
-<!-- --><p>If you are willing to join the localization family, don't hesitate to join us. Find out how to get started <!-- --><a href="https://answer.apache.org/community/translation/" target="_blank" rel="noopener noreferrer">here</a>.<!-- --></p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-community">🫶 Community<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#-community" class="hash-link" aria-label="Direct link to 🫶 Community" title="Direct link to 🫶 Community">​</a></h2>
-<!-- --><p>We put together our preparation and observation from the events we joined in the blog. Feel free to refer to it and get ready for your next big event.</p>
-<!-- --><a class="mb-3 d-block" href="https://answer.apache.org/blog/reflection-and-tips-for-your-next-open-source-events"><div class="card"><div class="p-0 d-flex align-items-center w-100 card-body"><div class="p-3" style="flex:1;max-width:calc(100% - 170px)"><h5>Reflection and Our Tips for Your Next Open-Source Events</h5><div class="text-truncate-3 text-secondary">Discover how we showcased our open-source project on the world stage, and tips for your next big event.</div></div><div style="width:170px;height:170px;background-image:url(/assets/images/2024-08-14-cover@2x-a61a05b5331bf191dc6ee1c33264ad14.jpeg);background-size:cover;background-position:50% 50%" class="d-block flex-shrink-0"></div></div></div></a>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-cheers-to-contributors">🙌 Cheers to Contributors<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#-cheers-to-contributors" class="hash-link" aria-label="Direct link to 🙌 Cheers to Contributors" title="Direct link to 🙌 Cheers to Contributors">​</a></h2>
-<!-- --><p>Thank you for making the features, shining the tweaks, and fixing the bugs.
-<!-- --><a href="https://github.com/kevingil" target="_blank" rel="noopener noreferrer">kevin</a>, <!-- --><a href="https://github.com/kumfo" target="_blank" rel="noopener noreferrer">kumfo</a>, <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">hgaol</a>, <!-- --><a href="https://github.com/robinv8" target="_blank" rel="noopener noreferrer">robin</a>, <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">LinkinStars</a>, <!-- --><a href="https://github.com/shuashuai" target="_blank" rel="noopener noreferrer">dashuai</a>, and <!-- --><a href="https://github.com/sy-records" target="_blank" rel="noopener noreferrer">Luffy</a>.<!-- --></p>
-<!-- --><p>We would also love to extend sincere gratitude to the hero behind the new tutorial and localization <!-- --><a href="https://github.com/IamMelody233" target="_blank" rel="noopener noreferrer">IamMelody233</a>.<!-- --></p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-we-want-you">🤲 We Want You<!-- --><a href="https://answer.apache.org/blog/answer-recap-august#-we-want-you" class="hash-link" aria-label="Direct link to 🤲 We Want You" title="Direct link to 🤲 We Want You">​</a></h2>
-<!-- --><p>In Answer community, we sing for the good deeds. Besides coding and localization, your feedback also matters. Feel free to connect with us via <!-- --><a href="https://x.com/ApacheAnswer" target="_blank" rel="noopener noreferrer">X</a>, <!-- --><a href="mailto:dev@answer.apache.org" target="_blank" rel="noopener noreferrer">email</a>, or in the <!-- --><a href="https://meta.answer.dev/" target="_blank" rel="noopener noreferrer">community</a>.<!-- --></p>]]></content>
         <author>
             <name>Anne Zhu</name>
             <uri>https://github.com/PrimmaAnna</uri>
