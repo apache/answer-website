@@ -107,13 +107,13 @@ The `protocol`, `host`, and `address` settings only affect the links shown in th
 
 ### ui
 
-The `public_url`, `api_url`, and `base_url` settings are used when building the frontend, and are written into the frontend at build time. Changing them in a running installation has no effect unless you rebuild Answer. They generally don't need to be changed, unless you use a CDN or deploy Answer in a subdirectory. See [Deploy subdirectory](/docs/deploy-subdirectory).
+The `public_url`, `api_url`, and `base_url` settings are written into the frontend at build time, so the frontend must be rebuilt to pick up a new value. The server also uses `base_url` to register page routes when Answer starts. They generally don't need to be changed, unless you use a CDN or deploy Answer in a subdirectory. See [Deploy subdirectory](/docs/deploy-subdirectory).
 
 | Setting | Default | Description |
 |---|---|---|
 | `ui.public_url` | `'/'` | The path or URL for static resources. Set this to your CDN's URL if you host static files on a CDN. |
 | `ui.api_url` | `'/'` | The base URL the frontend uses for its API requests. Change this only if Answer's API is served from a different address than the site. |
-| `ui.base_url` | `''` | The subdirectory path when Answer is deployed in a subdirectory, for example `/community`. Empty means the root directory. It also controls server-side page routes at runtime. |
+| `ui.base_url` | `''` | The subdirectory path when Answer is deployed in a subdirectory, for example `/community`. Empty means the root directory. The frontend must be rebuilt to pick up a new value. The server also uses it to register page routes when Answer starts. |
 | `ui.api_base_url` | `''` | A path prefix added to all of Answer's API routes on the server. Empty means no prefix. |
 
 ## Environment variable overrides
