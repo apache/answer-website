@@ -2,11 +2,103 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://answer.apache.org/zh-CN/blog</id>
     <title>Apache Answer Blog</title>
-    <updated>2026-10-09T00:00:00.000Z</updated>
+    <updated>2026-12-21T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://answer.apache.org/zh-CN/blog"/>
     <subtitle>Apache Answer Blog</subtitle>
     <icon>https://answer.apache.org/zh-CN/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Apache Answer 2.0.4: Making Community Knowledge Easier to Find and Share]]></title>
+        <id>https://answer.apache.org/zh-CN/blog/answer-2.0.4-release</id>
+        <link href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release"/>
+        <updated>2026-12-21T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Apache Answer 2.0.4 helps AI assistants find relevant discussions, lets you translate drafts in the editor, and gives you control over what scripts and agents can access.]]></summary>
+        <content type="html"><![CDATA[<div class="mb-4"><img decoding="async" loading="lazy" src="https://answer.apache.org/zh-CN/assets/images/2026-12-21-cover@4x-436f0fcb809c06584127ad202d2fc84b.png" class="rounded img_RAU7" width="1280px" height="720px"></div><p>For years, when we got stuck, many of us would head to a Q&amp;A site, type in a few keywords, and start reading. These days, we might ask an AI assistant first.</p>
+<!-- --><p>When the search starts somewhere else, how do people find the answers your community has spent years putting together?</p>
+<!-- --><p>With <!-- --><strong>Apache Answer 2.0.4</strong>, we’ve made it easier for AI assistants to find those discussions. We’ve also added personal access tokens and introduced AI translation in the editor so more people can share what they know.<!-- --></p>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="help-ai-assistants-find-the-right-discussion">Help AI assistants find the right discussion<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#help-ai-assistants-find-the-right-discussion" class="hash-link" aria-label="Help AI assistants find the right discussion的直接链接" title="Help AI assistants find the right discussion的直接链接">​</a></h2>
+<!-- --><p>You might ask, “Why did the pictures in old posts disappear when we changed domains?” The thread you need might be titled “Updating asset URLs after a migration.”</p>
+<!-- --><p>On sites with a VectorSearch plugin enabled, an AI assistant connected to Answer through the Model Context Protocol (MCP) can now search by meaning. It can then pull up the original question to check whether the details match your situation.</p>
+<!-- --><p>Think of the work that goes into a good thread. Someone takes the time to reproduce a problem, someone else suggests a fix, and the person who asked comes back to confirm what worked. That discussion deserves to turn up again, even when the next person uses entirely different words.</p>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="write-in-the-language-you-know-best">Write in the language you know best<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#write-in-the-language-you-know-best" class="hash-link" aria-label="Write in the language you know best的直接链接" title="Write in the language you know best的直接链接">​</a></h2>
+<!-- --><p>Have you ever read a question in another language, known exactly how to help, and closed the tab because you couldn’t quite find the words?</p>
+<!-- --><p>If your community has enabled AI translation, you can now write your answer in the language you’re most comfortable with and translate the draft right in the editor. You can check the wording, make sure a crucial warning still comes across, and publish when you’re ready. It works for questions, too.</p>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="manage-access-and-keep-old-answers-useful">Manage access and keep old answers useful<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#manage-access-and-keep-old-answers-useful" class="hash-link" aria-label="Manage access and keep old answers useful的直接链接" title="Manage access and keep old answers useful的直接链接">​</a></h2>
+<!-- --><p>Say you run a script that rounds up popular questions for a weekly newsletter. You can now give it a personal access token with just the permissions it needs, set an expiration date, and revoke the token when you retire the script.</p>
+<!-- --><p>And those missing pictures? If the images still point to the old domain, site administrators can use the new <!-- --><code>answer fix</code> command to update the links in bulk. Sometimes a single screenshot does most of the explaining. Keeping it in place can make an old answer useful for years to come.<!-- --></p>
+<!-- --><p><a href="https://answer.apache.org/download" target="_blank" rel="noopener noreferrer">Download Apache Answer 2.0.4</a> · <!-- --><a href="https://github.com/apache/answer/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer">View the release on GitHub</a></p>
+<!-- --><hr>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-new-features">✨ New Features<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#-new-features" class="hash-link" aria-label="✨ New Features的直接链接" title="✨ New Features的直接链接">​</a></h2>
+<!-- --><ul>
+<!-- --><li><strong>Personal access tokens.</strong> Scripts and AI agents can call existing REST endpoints on your behalf using Bearer authentication. Tokens support scopes, expiration, and revocation. <!-- --><a href="https://github.com/apache/answer/pull/1686" target="_blank" rel="noopener noreferrer">#1686</a> by <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">@hgaol</a></li>
+<!-- --><li><strong>AI draft translation.</strong> Administrators can enable translation in both the question and answer editors. <!-- --><a href="https://github.com/apache/answer/pull/1611" target="_blank" rel="noopener noreferrer">#1611</a> by <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">@hgaol</a></li>
+<!-- --><li><strong>Streamable HTTP for MCP.</strong> Clients can connect at <!-- --><code>POST /answer/api/v1/mcp</code>. SSE remains available. <!-- --><a href="https://github.com/apache/answer/pull/1684" target="_blank" rel="noopener noreferrer">#1684</a> by <!-- --><a href="https://github.com/shaktimaan00" target="_blank" rel="noopener noreferrer">@shaktimaan00</a></li>
+<!-- --><li><strong>New MCP tools.</strong> Use <!-- --><code>get_question_detail</code> to read the full question. Sites with a VectorSearch plugin enabled also offer <!-- --><code>semantic_search</code> to external MCP clients. <!-- --><a href="https://github.com/apache/answer/pull/1683" target="_blank" rel="noopener noreferrer">#1683</a> and <!-- --><a href="https://github.com/apache/answer/pull/1681" target="_blank" rel="noopener noreferrer">#1681</a> by <!-- --><a href="https://github.com/shaktimaan00" target="_blank" rel="noopener noreferrer">@shaktimaan00</a></li>
+<!-- --><li><strong>URL repair.</strong> The <!-- --><code>answer fix</code> command rewrites stored URL prefixes in site branding, avatars, and post content. It supports previews, batch limits, and safe reruns. <!-- --><a href="https://github.com/apache/answer/pull/1600" target="_blank" rel="noopener noreferrer">#1600</a> by <!-- --><a href="https://github.com/Octobug" target="_blank" rel="noopener noreferrer">@Octobug</a></li>
+<!-- --></ul>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-improvements">🛠 Improvements<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#-improvements" class="hash-link" aria-label="🛠 Improvements的直接链接" title="🛠 Improvements的直接链接">​</a></h2>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="editing-and-reading-posts">Editing and reading posts<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#editing-and-reading-posts" class="hash-link" aria-label="Editing and reading posts的直接链接" title="Editing and reading posts的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>List buttons now work in an empty editor. <!-- --><a href="https://github.com/apache/answer/pull/1629" target="_blank" rel="noopener noreferrer">#1629</a></li>
+<!-- --><li>Formulas render on the first page load because content plugins now initialize once the content is in place. <!-- --><a href="https://github.com/apache/answer/pull/1664" target="_blank" rel="noopener noreferrer">#1664</a></li>
+<!-- --><li>Uploaded files use their registered MIME type, so browsers display SVG logos and badge icons correctly. <!-- --><a href="https://github.com/apache/answer/pull/1618" target="_blank" rel="noopener noreferrer">#1618</a></li>
+<!-- --><li>Attachments with uppercase file extensions such as <!-- --><code>.PDF</code> now download correctly. <!-- --><a href="https://github.com/apache/answer/pull/1637" target="_blank" rel="noopener noreferrer">#1637</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="search-and-notifications">Search and notifications<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#search-and-notifications" class="hash-link" aria-label="Search and notifications的直接链接" title="Search and notifications的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>Searching with <!-- --><code>user:me</code> no longer picks up other users whose names start with “me.” <!-- --><a href="https://github.com/apache/answer/pull/1666" target="_blank" rel="noopener noreferrer">#1666</a></li>
+<!-- --><li>Advanced search tips preserve the exact spelling of search operators in every language. <!-- --><a href="https://github.com/apache/answer/pull/1671" target="_blank" rel="noopener noreferrer">#1671</a></li>
+<!-- --><li>Mention notifications now reach users with hyphens or periods in their usernames. <!-- --><a href="https://github.com/apache/answer/pull/1655" target="_blank" rel="noopener noreferrer">#1655</a></li>
+<!-- --><li>Marking a notification as read reduces the unread count only once. <!-- --><a href="https://github.com/apache/answer/pull/1644" target="_blank" rel="noopener noreferrer">#1644</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="language-and-time-zones">Language and time zones<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#language-and-time-zones" class="hash-link" aria-label="Language and time zones的直接链接" title="Language and time zones的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>Answer now matches regional locales such as <!-- --><code>pt_BR</code> and <!-- --><code>es-MX</code> to the closest configured language for validation and translated messages. Capitalizing validation messages also preserves multibyte characters. <!-- --><a href="https://github.com/apache/answer/pull/1651" target="_blank" rel="noopener noreferrer">#1651</a></li>
+<!-- --><li>We revised English error messages, moderation reasons, badge descriptions, and interface text, and filled in three missing backend error messages. <!-- --><a href="https://github.com/apache/answer/pull/1607" target="_blank" rel="noopener noreferrer">#1607</a> and <!-- --><a href="https://github.com/apache/answer/pull/1672" target="_blank" rel="noopener noreferrer">#1672</a></li>
+<!-- --><li>Displayed timestamps, server-rendered <!-- --><code>&lt;time datetime&gt;</code> attributes, and JSON-LD dates use the requested or site time zone with valid ISO 8601 offsets. <!-- --><a href="https://github.com/apache/answer/pull/1659" target="_blank" rel="noopener noreferrer">#1659</a> and <!-- --><a href="https://github.com/apache/answer/pull/1670" target="_blank" rel="noopener noreferrer">#1670</a></li>
+<!-- --></ul>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-security-and-reliability">🔒 Security and Reliability<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#-security-and-reliability" class="hash-link" aria-label="🔒 Security and Reliability的直接链接" title="🔒 Security and Reliability的直接链接">​</a></h2>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="accounts-and-permissions">Accounts and permissions<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#accounts-and-permissions" class="hash-link" aria-label="Accounts and permissions的直接链接" title="Accounts and permissions的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>Private sites require an active account to read content. Suspending, deactivating, or deleting an account revokes its personal access tokens (thanks to <!-- --><a href="https://github.com/robinv8" target="_blank" rel="noopener noreferrer">@robinv8</a>).<!-- --></li>
+<!-- --><li>Answer now checks visibility and permissions more closely for collections, profiles, follows, question lists, restricted and parent questions, search and semantic search results, nonpublic revisions, reputation history, and voting history (thanks to <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">@LinkinStars</a>).<!-- --></li>
+<!-- --><li>External sign-in redirects now carry a short-lived, single-use code in the URL fragment, keeping login tokens out of URLs (thanks to <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">@LinkinStars</a>).<!-- --></li>
+<!-- --><li>Connector plugins that collect credentials in a login form can now use POST for the redirect. <!-- --><a href="https://github.com/apache/answer/pull/1612" target="_blank" rel="noopener noreferrer">#1612</a></li>
+<!-- --><li>Each invitation can notify up to five users. <!-- --><a href="https://github.com/apache/answer/pull/1636" target="_blank" rel="noopener noreferrer">#1636</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="mcp-and-plugins">MCP and plugins<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#mcp-and-plugins" class="hash-link" aria-label="MCP and plugins的直接链接" title="MCP and plugins的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>MCP search tools now honor <!-- --><code>page</code> and <!-- --><code>page_size</code>. <!-- --><a href="https://github.com/apache/answer/pull/1685" target="_blank" rel="noopener noreferrer">#1685</a></li>
+<!-- --><li>MCP tools accept the documented tag separators and numeric arguments passed as strings. The maximum <!-- --><code>top_k</code> is 50. <!-- --><a href="https://github.com/apache/answer/pull/1690" target="_blank" rel="noopener noreferrer">#1690</a></li>
+<!-- --><li>We corrected the SSE endpoint path and registered the server as <!-- --><code>Apache Answer MCP Server</code> (thanks to <!-- --><a href="https://github.com/bfs2021" target="_blank" rel="noopener noreferrer">@bfs2021</a>).<!-- --></li>
+<!-- --><li>Streamable HTTP is stateless, so the server retains no client sessions (thanks to <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">@LinkinStars</a>).<!-- --></li>
+<!-- --><li>Enabling or disabling an editor plugin refreshes the active editor. If two plugins register the same singleton type, other plugins still load. <!-- --><a href="https://github.com/apache/answer/pull/1693" target="_blank" rel="noopener noreferrer">#1693</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="files-and-error-handling">Files and error handling<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#files-and-error-handling" class="hash-link" aria-label="Files and error handling的直接链接" title="Files and error handling的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>Favicon requests now time out and reject oversized responses. <!-- --><a href="https://github.com/apache/answer/pull/1656" target="_blank" rel="noopener noreferrer">#1656</a></li>
+<!-- --><li>Cleanup no longer skips file records when removing orphaned uploads. <!-- --><a href="https://github.com/apache/answer/pull/1635" target="_blank" rel="noopener noreferrer">#1635</a></li>
+<!-- --><li>Overwriting a file with shorter content now removes any leftover bytes. <!-- --><a href="https://github.com/apache/answer/pull/1640" target="_blank" rel="noopener noreferrer">#1640</a></li>
+<!-- --><li>Question, revision, and CAPTCHA operations now report failures to the caller. <!-- --><a href="https://github.com/apache/answer/pull/1647" target="_blank" rel="noopener noreferrer">#1647</a></li>
+<!-- --><li>Calculating the size of a missing directory returns an error instead of triggering a panic. <!-- --><a href="https://github.com/apache/answer/pull/1660" target="_blank" rel="noopener noreferrer">#1660</a></li>
+<!-- --></ul>
+<!-- --><h3 class="anchor anchorWithStickyNavbar_loeA" id="licensing">Licensing<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#licensing" class="hash-link" aria-label="Licensing的直接链接" title="Licensing的直接链接">​</a></h3>
+<!-- --><ul>
+<!-- --><li>We corrected the <!-- --><code>classnames</code> license link in the binary release and added missing third-party entries to the release <!-- --><code>LICENSE</code> file (thanks to <!-- --><a href="https://github.com/robinv8" target="_blank" rel="noopener noreferrer">@robinv8</a> and <!-- --><a href="https://github.com/sy-records" target="_blank" rel="noopener noreferrer">@sy-records</a>, <!-- --><a href="https://github.com/apache/answer/pull/1700" target="_blank" rel="noopener noreferrer">#1700</a>).<!-- --></li>
+<!-- --></ul>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-upgrade-notes">📦 Upgrade Notes<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#-upgrade-notes" class="hash-link" aria-label="📦 Upgrade Notes的直接链接" title="📦 Upgrade Notes的直接链接">​</a></h2>
+<!-- --><p>We recommend upgrading sites running Answer 2.0.x to <!-- --><strong>2.0.4</strong> for the access control and sign-in fixes.<!-- --></p>
+<!-- --><table><thead><tr><th>If you use…</th><th>What to check</th></tr></thead><tbody><tr><td>MCP over SSE</td><td>Update <!-- --><code>/answer/api/v1/mcp/see</code> to <!-- --><code>/answer/api/v1/mcp/sse</code>.<!-- --></td></tr><tr><td>Personal access tokens</td><td>They’re off by default. Enable them under <!-- --><strong>Admin → Security</strong>. Users can then manage tokens under <!-- --><strong>Settings → Personal access tokens</strong>.<!-- --></td></tr><tr><td>AI translation</td><td>Enable draft translation in your site settings to make it available in both editors.</td></tr><tr><td>URL repair after a move</td><td>Stop Answer and back up your database first. Preview changes with <!-- --><code>answer fix</code> and <!-- --><code>--dry-run</code>. Use <!-- --><code>--limit</code> to process a batch at a time.<!-- --></td></tr></tbody></table>
+<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="-thanks-to-our-contributors">🙌 Thanks to Our Contributors<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-2.0.4-release#-thanks-to-our-contributors" class="hash-link" aria-label="🙌 Thanks to Our Contributors的直接链接" title="🙌 Thanks to Our Contributors的直接链接">​</a></h2>
+<!-- --><p>Thank you to everyone who contributed to Apache Answer 2.0.4.</p>
+<!-- --><p><a href="https://github.com/bfs2021" target="_blank" rel="noopener noreferrer">@bfs2021</a>, <!-- --><a href="https://github.com/breken-ai" target="_blank" rel="noopener noreferrer">@breken-ai</a>, <!-- --><a href="https://github.com/DanielAuerX" target="_blank" rel="noopener noreferrer">@DanielAuerX</a>, <!-- --><a href="https://github.com/farisbasha" target="_blank" rel="noopener noreferrer">@farisbasha</a>, <!-- --><a href="https://github.com/haosb" target="_blank" rel="noopener noreferrer">@haosb</a>, <!-- --><a href="https://github.com/hgaol" target="_blank" rel="noopener noreferrer">@hgaol</a>, <!-- --><a href="https://github.com/lhk0504" target="_blank" rel="noopener noreferrer">@lhk0504</a>, <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">@LinkinStars</a>, <!-- --><a href="https://github.com/luhuadong" target="_blank" rel="noopener noreferrer">@luhuadong</a>, <!-- --><a href="https://github.com/MaxFreedomPollard" target="_blank" rel="noopener noreferrer">@MaxFreedomPollard</a>, <!-- --><a href="https://github.com/NUAAwqy" target="_blank" rel="noopener noreferrer">@NUAAwqy</a>, <!-- --><a href="https://github.com/Octobug" target="_blank" rel="noopener noreferrer">@Octobug</a>, <!-- --><a href="https://github.com/PDGGK" target="_blank" rel="noopener noreferrer">@PDGGK</a>, <!-- --><a href="https://github.com/renich" target="_blank" rel="noopener noreferrer">@renich</a>, <!-- --><a href="https://github.com/robinv8" target="_blank" rel="noopener noreferrer">@robinv8</a>, <!-- --><a href="https://github.com/rstrzelecki-inne-projekty" target="_blank" rel="noopener noreferrer">@rstrzelecki-inne-projekty</a>, <!-- --><a href="https://github.com/seiyab" target="_blank" rel="noopener noreferrer">@seiyab</a>, <!-- --><a href="https://github.com/shaktimaan00" target="_blank" rel="noopener noreferrer">@shaktimaan00</a>, <!-- --><a href="https://github.com/SiriusTL666" target="_blank" rel="noopener noreferrer">@SiriusTL666</a>, <!-- --><a href="https://github.com/sy-records" target="_blank" rel="noopener noreferrer">@sy-records</a>, and <!-- --><a href="https://github.com/TastyHeadphones" target="_blank" rel="noopener noreferrer">@TastyHeadphones</a>.<!-- --></p>
+<!-- --><p>Many of the fixes in this release started with someone taking the time to write down exactly what went wrong. A special thank you to everyone who reported an issue, reproduced a bug, reviewed a pull request, tested a release candidate, or came back to a thread to tell us a fix worked.</p>
+<!-- --><p><a href="https://answer.apache.org/download" target="_blank" rel="noopener noreferrer">Download Apache Answer 2.0.4</a> · <!-- --><a href="https://github.com/apache/answer/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer">Read the release notes</a> · <!-- --><a href="https://github.com/apache/answer/compare/v2.0.3...v2.0.4" target="_blank" rel="noopener noreferrer">Compare 2.0.3 and 2.0.4</a></p>]]></content>
+        <author>
+            <name>Robin</name>
+            <uri>https://github.com/robinv8</uri>
+        </author>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Apache Answer 2.0.3: Safer Access, Smarter AI Search, and a Faster Frontend Toolchain]]></title>
         <id>https://answer.apache.org/zh-CN/blog/answer-2.0.3-release</id>
@@ -1117,54 +1209,6 @@ We pay attention to your following tags and questions. Based on that, we curate 
 <!-- --><p>Wow, we had 10 contributors in this release! The biggest gathering! Salute to <!-- --><a href="https://github.com/kumfo" target="_blank" rel="noopener noreferrer">kumfo</a>, <!-- --><a href="https://github.com/robinv8" target="_blank" rel="noopener noreferrer">robinv8</a>, <!-- --><a href="https://github.com/LinkinStars" target="_blank" rel="noopener noreferrer">LinkinStars</a>, <!-- --><a href="https://github.com/shuashuai" target="_blank" rel="noopener noreferrer">shuaishuai</a>, <!-- --><a href="https://github.com/sosyz" target="_blank" rel="noopener noreferrer">sosyz</a>, <!-- --><a href="https://github.com/sy-records" target="_blank" rel="noopener noreferrer">sy-records</a>, <!-- --><a href="https://github.com/IamMelody233" target="_blank" rel="noopener noreferrer">IamMelody233</a>, <!-- --><a href="https://github.com/CHENJUaaa" target="_blank" rel="noopener noreferrer">CHENJUaaa</a>, <!-- --><a href="https://github.com/SantiagoLiendro" target="_blank" rel="noopener noreferrer">SantiagoLiendro</a>, <!-- --><a href="https://github.com/ferrischi201" target="_blank" rel="noopener noreferrer">ferrischi201</a>.<!-- --></p>
 <!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="we-love-your-thoughts">We Love Your Thoughts<!-- --><a href="https://answer.apache.org/zh-CN/blog/answer-1.4.0-release#we-love-your-thoughts" class="hash-link" aria-label="We Love Your Thoughts的直接链接" title="We Love Your Thoughts的直接链接">​</a></h2>
 <!-- --><p>We're eager to hear your feedback on this latest release. Did you find new features that have enhanced your experience? Are there any areas where you'd like to see improvements?</p>]]></content>
-        <author>
-            <name>Anne Zhu</name>
-            <uri>https://github.com/PrimmaAnna</uri>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[代码高亮插件：学生开发者的开源故事]]></title>
-        <id>https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors</id>
-        <link href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors"/>
-        <updated>2024-09-11T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[聆听学生开发者开源首秀背后的故事。]]></summary>
-        <content type="html"><![CDATA[<div class="mb-4"><img decoding="async" loading="lazy" src="https://answer.apache.org/zh-CN/assets/images/2024-09-11-cover-zh@4x-68486e9798f3360bffd03f1587e35b63.png" class="rounded img_RAU7" width="1280px" height="720px"></div><p>开源世界因贡献的多样性而更加精彩。我们也始终相信，每个人都有潜力为开源做出贡献，无论你是一名经验丰富的开发者，还是刚刚接触开源的新手。除了在技术问题上提供帮助，我们还积极鼓励各种形式的贡献，无论是代码、文档、还是创意。</p>
-<!-- --><p>我们在 <!-- --><a href="https://ovio.org/project/apache/answer" target="_blank" rel="noopener noreferrer">ovio</a>、<!-- --><a href="https://www.libhunt.com/r/answer" target="_blank" rel="noopener noreferrer">LibHunt</a> 以及 <!-- --><a href="https://sourceforge.net/projects/incubator-answer/" target="_blank" rel="noopener noreferrer">SourceForge</a> 等开源新手友好平台上展示我们的项目，帮助更多人了解并加入我们。同时，我们也非常重视对年轻一代的培养。最近 Apache Answer 迎来了两位厦门大学马来西亚分校的学生的贡献插件，这是也是他们首次的开源贡献。让我们来听听他们是如何完成第一次开源贡献的，如何解决遇到的问题的，以及他们想的收获。<!-- --></p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="能够向大家介绍一下你们做的这款插件吗">能够向大家介绍一下你们做的这款插件吗？<!-- --><a href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors#%E8%83%BD%E5%A4%9F%E5%90%91%E5%A4%A7%E5%AE%B6%E4%BB%8B%E7%BB%8D%E4%B8%80%E4%B8%8B%E4%BD%A0%E4%BB%AC%E5%81%9A%E7%9A%84%E8%BF%99%E6%AC%BE%E6%8F%92%E4%BB%B6%E5%90%97" class="hash-link" aria-label="能够向大家介绍一下你们做的这款插件吗？的直接链接" title="能够向大家介绍一下你们做的这款插件吗？的直接链接">​</a></h2>
-<!-- --><p>我们开发的是一款代码高亮插件，旨在为用户提供更优质的代码显示体验。该插件支持多种编程语言的代码高亮，并且可以动态切换明暗主题，例如 GitHub Light 和 GitHub Dark。</p>
-<!-- --><p>我们使用了 <!-- --><code>highlight.js</code> 作为核心库，通过 React 技术栈实现了插件的前端交互，并支持主题的动态加载。同时，这款插件可以让用户根据自己的喜好切换代码主题，提升用户使用的舒适度。<!-- --></p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="请问你们是如何拆解这个完成这个插件的">请问你们是如何拆解这个完成这个插件的？<!-- --><a href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors#%E8%AF%B7%E9%97%AE%E4%BD%A0%E4%BB%AC%E6%98%AF%E5%A6%82%E4%BD%95%E6%8B%86%E8%A7%A3%E8%BF%99%E4%B8%AA%E5%AE%8C%E6%88%90%E8%BF%99%E4%B8%AA%E6%8F%92%E4%BB%B6%E7%9A%84" class="hash-link" aria-label="请问你们是如何拆解这个完成这个插件的？的直接链接" title="请问你们是如何拆解这个完成这个插件的？的直接链接">​</a></h2>
-<!-- --><p>我们主要分为几个步骤。</p>
-<!-- --><p>首先，从简入手，在 Answer 项目中本地实现代码高亮功能。然后，我们将功能制作成插件。由于插件是与前端有关的渲染类功能，所以我们优先制作了前端部分。实现前端代码高亮后，我们希望实现个性化设置，让用户能够从后端选择自己喜欢的主题系列，因此为前后端配置了接口。
-整个流程可以简单概括为：</p>
-<!-- --><ol>
-<!-- --><li>导入highlight.js，并在本地前端实现了简单的代码高亮。</li>
-<!-- --><li>将代码高亮功能移植到插件中。不过由于Vite的封装机制，我们无法直接导入多种CSS文件，因此使用了CSS in JS的解决方案。</li>
-<!-- --><li>然后，我们发现前端明亮主题的切换和Question下方的预览框渲染不够顺畅，所以合理配置了依赖项并编写了更严谨的监听机制来解决问题。</li>
-<!-- --><li>在前端基本完善后，我们开发了后端部分，让用户可以通过表单选择自己喜欢的主题。</li>
-<!-- --><li>通过前后端接口改写代码，实现了后端选择的主题在前端的应用。</li>
-<!-- --><li>在测试中，我们发现CSS的挂载量较大，于是修改了逻辑，使用动态导入和映射的方法来优化性能。</li>
-<!-- --><li>最后，为了后续维护和更好的可读性，我们编写了代码来读取核心库内容，并实现了自动检测主题类型、分类和切换等功能。</li>
-<!-- --></ol>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="有遇到哪些问题是怎么解决的呢">有遇到哪些问题，是怎么解决的呢？<!-- --><a href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors#%E6%9C%89%E9%81%87%E5%88%B0%E5%93%AA%E4%BA%9B%E9%97%AE%E9%A2%98%E6%98%AF%E6%80%8E%E4%B9%88%E8%A7%A3%E5%86%B3%E7%9A%84%E5%91%A2" class="hash-link" aria-label="有遇到哪些问题，是怎么解决的呢？的直接链接" title="有遇到哪些问题，是怎么解决的呢？的直接链接">​</a></h2>
-<!-- --><p>当然，我们开发中遇到了一些挑战。例如：</p>
-<!-- --><ol>
-<!-- --><li>在前端配置过程中，由于Vite的封装机制无法导入多种样式的CSS文件。为了解决这个问题，我们采用了CSS in JS的方案。</li>
-<!-- --><li>在实现明暗模式切换时，Question下方的预览框没有被实时渲染。我们通过合理配置依赖项并编写严谨的监听机制来解决这个问题。</li>
-<!-- --><li>在配置后端时，如何让后端表单与前端进行数据传递也是一个挑战。我们根据Answer提供的接口实现了前后端的数据交换。</li>
-<!-- --><li>最后，为了简化后期维护，我们使用文件遍历来读取核心库，而不是手动引入。</li>
-<!-- --></ol>
-<!-- --><p>这些问题的解决不仅提高了插件的性能，也增强了我们对技术的理解。</p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="现在对于开源社区有什么新的理解">现在对于开源社区，有什么新的理解？<!-- --><a href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors#%E7%8E%B0%E5%9C%A8%E5%AF%B9%E4%BA%8E%E5%BC%80%E6%BA%90%E7%A4%BE%E5%8C%BA%E6%9C%89%E4%BB%80%E4%B9%88%E6%96%B0%E7%9A%84%E7%90%86%E8%A7%A3" class="hash-link" aria-label="现在对于开源社区，有什么新的理解？的直接链接" title="现在对于开源社区，有什么新的理解？的直接链接">​</a></h2>
-<!-- --><p>参与到开源项目后，我们深刻感受到开源社区的力量与合作精神。在这个社区中，每个人的贡献，无论是代码、博客还是文档，都会汇聚成整体的一部分，帮助构建出更加完整和丰富的 Answer 生态。这种协作不仅仅依赖技术能力，更需要良好的沟通能力。与其他开发者的交流与合作，是确保功能正确实现的关键，尤其是在遇到问题时，通过讨论和共同努力可以找到最佳解决方案。</p>
-<!-- --><p>我们还意识到，要在开源项目中实现完整的功能，仅凭编程技能是不够的。深入理解项目的底层逻辑、架构和运行机制，是有效贡献代码的前提。这需要我们向社区中的资深开发者学习，借鉴他们的经验和解决方案，才能不断提升自己，并在开源社区中做出更多有价值的贡献。</p>
-<!-- --><p>开源不仅是技术的分享，它更是思想、经验和创意的交流与融合。社区的开放氛围鼓励合作、反馈和改进，为开发者提供了广阔的成长空间，激励我们不断进步。</p>
-<!-- --><h2 class="anchor anchorWithStickyNavbar_loeA" id="对于在校的学生你们会怎么鼓励他们参与到开源中来呢">对于在校的学生，你们会怎么鼓励他们参与到开源中来呢？<!-- --><a href="https://answer.apache.org/zh-CN/blog/behind-the-plugin-meet-the-student-contributors#%E5%AF%B9%E4%BA%8E%E5%9C%A8%E6%A0%A1%E7%9A%84%E5%AD%A6%E7%94%9F%E4%BD%A0%E4%BB%AC%E4%BC%9A%E6%80%8E%E4%B9%88%E9%BC%93%E5%8A%B1%E4%BB%96%E4%BB%AC%E5%8F%82%E4%B8%8E%E5%88%B0%E5%BC%80%E6%BA%90%E4%B8%AD%E6%9D%A5%E5%91%A2" class="hash-link" aria-label="对于在校的学生，你们会怎么鼓励他们参与到开源中来呢？的直接链接" title="对于在校的学生，你们会怎么鼓励他们参与到开源中来呢？的直接链接">​</a></h2>
-<!-- --><p>这次贡献，也让我们对开源的底层逻辑和合作精神有了更深的理解。</p>
-<!-- --><p>我们非常鼓励在校学生积极参与开源项目，因为这是提升技术水平的绝佳途径。通过参与开源，他们可以获得宝贵的实际开发经验，学习如何解决真实世界的问题，并接触到更广泛的技术社区。我们建议从小项目开始，一步步参与到更复杂的项目中，无论是贡献代码、编写文档，还是进行代码测试，都可以找到适合自己的切入点。</p>
-<!-- --><p>同时，参与开源不仅有助于技术的提升，还能帮助他们拓展人脉，提升未来职业发展的机会。</p>
-<!-- --><p>代码贡献只是两位同学开源首秀的一部分，两位同学还在非代码贡献上做出了自己的贡献。在搭建环境的时候，他们将步骤以图文的形式记录下来，并将<!-- --><a href="https://answer.apache.org/zh-CN/blog/apache-answer-frontend-configuration-guide" target="_blank" rel="noopener noreferrer">前端配置</a>、<!-- --><a href="https://answer.apache.org/zh-CN/blog/apache-answer-backend-configuration-guide" target="_blank" rel="noopener noreferrer">后端配置</a>、和<!-- --><a href="https://answer.apache.org/zh-CN/blog/guide-to-add-answer-plugins" target="_blank" rel="noopener noreferrer">添加插件指南</a>以博客的形式贡献给社区。此外，他们还完成了<!-- --><a href="https://answer.apache.org/zh-CN/docs" target="_blank" rel="noopener noreferrer">文档</a>部分的更新和本地化。<!-- --></p>
-<!-- --><p>在此，我们想衷心说声感谢，并鼓励更多学生加入到开源之中。正是因为有新的力量的，开源社区才会愈发壮大和繁荣。点击<!-- --><a href="https://answer.apache.org/zh-CN/community/contributing" target="_blank" rel="noopener noreferrer">此处</a>，了解你可以如何参与进来，不局限于代码贡献。<!-- --></p>]]></content>
         <author>
             <name>Anne Zhu</name>
             <uri>https://github.com/PrimmaAnna</uri>
